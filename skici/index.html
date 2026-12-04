@@ -109,17 +109,11 @@
     <path d="M4 52c5-16 13-22 19-13 4 6 14 6 18 0 6-9 14-3 19 13" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M32 12v16M24 20h16" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
   </symbol>
-  <!-- 3 Vlnovka: navazuje na směr C -->
-  <symbol id="s3" viewBox="0 0 64 64" fill="none">
-    <path d="M44 8v14M37 15h14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-    <path d="M4 44c12-12 22-12 32-4s18 2 24-6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-    <path d="M4 56c14-9 26-8 36-4s16 0 20-4" style="stroke: var(--sec)" stroke-width="5" stroke-linecap="round"/>
-  </symbol>
-  <!-- 4 Dvě vrstevnice: kotlina ze dvou linek, křížek nad ní -->
-  <symbol id="s4" viewBox="0 0 64 64" fill="none">
-    <path d="M32 6v14M25 13h14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-    <path d="M4 28c10 0 14 16 28 16s18-16 28-16" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-    <path d="M4 42c10 0 14 14 28 14s18-14 28-14" style="stroke: var(--sec)" stroke-width="5" stroke-linecap="round"/>
+  <!-- 5 Údolí v kruhu: kopce dokola uzavřené do kruhu, křížek nad údolím -->
+  <symbol id="s5" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="27" stroke="currentColor" stroke-width="4"/>
+    <path d="M7 42c7-8 13-10 18-4 3 4 11 4 14 0 5-6 11-4 18 4" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 15v12M26 21h12" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
   </symbol>
   <symbol id="menu" viewBox="0 0 24 24" fill="none">
     <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -128,7 +122,7 @@
 
 <header class="wrap">
   <h1>Ordinace Jamné – návrhy vzhledu, 2. kolo</h1>
-  <p>Barvy podle směru B. Symbol vychází z Jamného: obec v kotlině, kopce dokola a křížek jako znak ordinace. Čtyři varianty ke srovnání, pořád jde o skici.</p>
+  <p>Barvy podle směru B. Symbol vychází z Jamného: obec v kotlině, kopce dokola a křížek jako znak ordinace. Tři varianty ke srovnání, pořád jde o skici.</p>
   <section class="decide" aria-labelledby="decide-h">
     <h2 id="decide-h">Co potřebujeme rozhodnout</h2>
     <ol>
@@ -180,40 +174,23 @@
 
     <article class="sym-card">
       <div class="sym-top">
-        <svg class="sym-big" role="img" aria-label="Symbol 3: vlnovka s křížkem"><use href="#s3"/></svg>
-        <div><h3>3 · Vlnovka</h3><p>Vlnovka s křížkem ze směru C, jen v barvách z B.</p></div>
+        <svg class="sym-big" role="img" aria-label="Symbol 3: údolí v kruhu s křížkem"><use href="#s5"/></svg>
+        <div><h3>3 · Údolí v kruhu</h3><p>Kopce dokola uzavřené do kruhu, křížek nad údolím. Hotové razítko.</p></div>
       </div>
       <div class="mini-lockups">
-        <div class="lk light"><svg aria-hidden="true"><use href="#s3"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
-        <div class="lk dark"><svg aria-hidden="true"><use href="#s3"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+        <div class="lk light"><svg aria-hidden="true"><use href="#s5"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+        <div class="lk dark"><svg aria-hidden="true"><use href="#s5"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
       </div>
       <div class="icons">
-        <div class="ic l"><svg aria-hidden="true"><use href="#s3"/></svg></div>
-        <div class="ic s"><svg aria-hidden="true"><use href="#s3"/></svg></div>
-        <div class="stamp"><svg aria-hidden="true"><use href="#s3"/></svg></div>
-        <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#s3"/></svg></span>Ordinace Jamné</span>
-      </div>
-    </article>
-
-    <article class="sym-card">
-      <div class="sym-top">
-        <svg class="sym-big" role="img" aria-label="Symbol 4: dvě linky kotliny s křížkem"><use href="#s4"/></svg>
-        <div><h3>4 · Dvě vrstevnice</h3><p>Kotlina ze dvou linek jako na turistické mapě, křížek nad ní.</p></div>
-      </div>
-      <div class="mini-lockups">
-        <div class="lk light"><svg aria-hidden="true"><use href="#s4"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
-        <div class="lk dark"><svg aria-hidden="true"><use href="#s4"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
-      </div>
-      <div class="icons">
-        <div class="ic l"><svg aria-hidden="true"><use href="#s4"/></svg></div>
-        <div class="ic s"><svg aria-hidden="true"><use href="#s4"/></svg></div>
-        <div class="stamp"><svg aria-hidden="true"><use href="#s4"/></svg></div>
-        <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#s4"/></svg></span>Ordinace Jamné</span>
+        <div class="ic l"><svg aria-hidden="true"><use href="#s5"/></svg></div>
+        <div class="ic s"><svg aria-hidden="true"><use href="#s5"/></svg></div>
+        <div class="stamp"><svg aria-hidden="true"><use href="#s5"/></svg></div>
+        <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#s5"/></svg></span>Ordinace Jamné</span>
       </div>
     </article>
 
   </div>
-  <p class="note">Symboly 1 a 2 jsou jednobarevné, takže fungují i na razítku nebo při černobílém tisku.</p>
+  <p class="note">Všechny tři symboly jsou jednobarevné, takže fungují i na razítku a při černobílém tisku.</p>
 </section>
 
 <section class="block" aria-labelledby="h-font">
@@ -236,7 +213,6 @@
     <div class="sw"><div class="chip" style="background:#F5F0E6"></div><b>Krémová</b><span>podklad</span></div>
     <div class="sw"><div class="chip" style="background:#E6DAC6"></div><b>Pískově béžová</b><span>plochy</span></div>
     <div class="sw"><div class="chip" style="background:#0E5A5C"></div><b>Petrolej</b><span>hlavní barva</span></div>
-    <div class="sw"><div class="chip" style="background:#4A8A86"></div><b>Světlejší tyrkys</b><span>druhá linka symbolu</span></div>
     <div class="sw"><div class="chip" style="background:#DCEBE8"></div><b>Mátová</b><span>lišty</span></div>
     <div class="sw"><div class="chip" style="background:#1E2A2B"></div><b>Grafit</b><span>text</span></div>
   </div>
@@ -250,8 +226,7 @@
       <div class="switch" role="group" aria-label="Symbol v náhledu">
         <button type="button" data-sym="s1" aria-pressed="true">1 · Kotlina</button>
         <button type="button" data-sym="s2" aria-pressed="false">2 · Kopce</button>
-        <button type="button" data-sym="s3" aria-pressed="false">3 · Vlnovka</button>
-        <button type="button" data-sym="s4" aria-pressed="false">4 · Vrstevnice</button>
+        <button type="button" data-sym="s5" aria-pressed="false">3 · Údolí v kruhu</button>
       </div>
     </div>
     <div>

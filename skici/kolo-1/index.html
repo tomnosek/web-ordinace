@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ordinace Jamné – návrhy vzhledu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bitter:wght@500;700&family=Lexend:wght@400;600&family=Source+Sans+3:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #FBF8F3;
+    --page-ink: #2A2A2A;
+    --page-muted: #5E5A55;
+    --page-line: #E4DDD2;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--page-ink);
+    font: 17px/1.55 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  /* Úvod */
+  .intro { padding-top: 32px; padding-bottom: 8px; }
+  .intro h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 0 12px; }
+  .intro p { margin: 0 0 12px; max-width: 640px; }
+  .decide {
+    margin: 20px 0 8px; padding: 18px 20px; border: 1px solid var(--page-line);
+    border-radius: 14px; background: #FFFFFF; max-width: 640px;
+  }
+  .decide h2 { font-size: 19px; margin: 0 0 8px; }
+  .decide ol { margin: 0; padding-left: 22px; }
+  .decide li { margin: 6px 0; }
+
+  /* Přepínač směrů */
+  .tabs {
+    position: sticky; top: 0; z-index: 5; background: var(--page);
+    border-bottom: 1px solid var(--page-line); padding: 10px 0;
+  }
+  .tabs .wrap { display: flex; gap: 8px; overflow-x: auto; }
+  .tabs a {
+    flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px;
+    padding: 0 16px; border-radius: 999px; border: 1px solid var(--page-line);
+    background: #FFFFFF; color: var(--page-ink); text-decoration: none; font-weight: 700;
+  }
+
+  /* Jeden směr */
+  .dir { background: var(--bg); color: var(--ink); padding: 40px 0 48px; border-bottom: 1px solid var(--page-line); scroll-margin-top: 66px; }
+  .dir .label { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  .dir h2.title { font-family: var(--head); font-weight: var(--head-w); color: var(--brand); font-size: clamp(30px, 7vw, 44px); line-height: 1.15; margin: 4px 0 10px; }
+  .dir .idea { margin: 0 0 28px; max-width: 680px; font-size: 18px; }
+  .dir h3 { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 32px 0 12px; }
+
+  .lockups { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .lockup { border-radius: 14px; padding: 22px; display: flex; gap: 14px; align-items: center; }
+  .lockup.light { background: var(--card); border: 1px solid var(--line); }
+  .lockup.dark { background: var(--brand); color: var(--bg); }
+  .lockup .sym { width: 60px; height: 60px; flex-shrink: 0; }
+  .lockup .name { font-family: var(--head); font-weight: var(--head-w); font-size: 28px; line-height: 1.1; display: block; }
+  .lockup.light .name { color: var(--brand); }
+  .lockup .who { display: block; font-size: 17px; margin-top: 4px; }
+  .lockup .role { display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; opacity: .85; }
+
+  .icons { display: flex; gap: 14px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  .icon { background: var(--brand); color: var(--bg); display: flex; align-items: center; justify-content: center; font-family: var(--head); font-weight: var(--head-w); }
+  .icon.big { width: 72px; height: 72px; border-radius: 18px; font-size: 34px; }
+  .icon.small { width: 40px; height: 40px; border-radius: 10px; font-size: 20px; }
+  .icon svg { width: 66%; height: 66%; }
+  .icons .note { color: var(--muted); font-size: 15px; flex: 1 1 200px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; }
+  .sw b { display: block; font-size: 16px; margin-top: 6px; }
+  .sw span { display: block; font-size: 14px; color: var(--muted); }
+  .chip { height: 64px; border-radius: 12px; border: 1px solid rgba(0,0,0,.08); }
+
+  .type-head { font-family: var(--head); font-weight: var(--head-w); color: var(--brand); font-size: 28px; margin: 0 0 6px; line-height: 1.2; }
+  .type-body { font-family: var(--body); font-size: 19px; margin: 0; max-width: 640px; }
+
+  /* Náhled webu */
+  .preview {
+    max-width: 380px; border-radius: 22px; overflow: hidden; background: var(--bg);
+    border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.08); font-family: var(--body);
+  }
+  .pv-head { background: var(--card); border-bottom: 1px solid var(--line); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .pv-brand { display: flex; gap: 10px; align-items: center; font-family: var(--head); font-weight: var(--head-w); color: var(--brand); font-size: 20px; }
+  .pv-brand svg { width: 30px; height: 30px; }
+  .pv-vac { background: var(--vac-bg); color: var(--vac-ink); padding: 14px 16px; border-bottom: 3px solid var(--brand); }
+  .pv-vac b { display: block; }
+  .pv-body { padding: 18px 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .pv-body h4 { font-family: var(--head); font-weight: var(--head-w); font-size: 24px; margin: 0; }
+  .pv-body p { margin: 0; }
+  .hours div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 18px; padding: 15px; border-radius: var(--radius); }
+  .btn.primary { background: var(--brand); color: #FFFFFF; }
+  .btn.secondary { border: 2px solid var(--brand); color: var(--brand); }
+  .pv-note { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+
+  .dir-a { --bg:#F7F1E8; --card:#FFFDF9; --ink:#2B2330; --brand:#5E2D63; --soft:#EADDEB; --line:#E3D5C1; --muted:#6E6458;
+           --head:'Source Serif 4', Georgia, serif; --head-w:600; --body:'Atkinson Hyperlegible Next', system-ui, sans-serif;
+           --vac-bg:#5E2D63; --vac-ink:#F7F1E8; --radius:12px; }
+  .dir-b { --bg:#F5F0E6; --card:#FFFDF8; --ink:#1E2A2B; --brand:#0E5A5C; --soft:#DCEBE8; --line:#E6DAC6; --muted:#5F665F;
+           --head:'Lexend', system-ui, sans-serif; --head-w:600; --body:'Source Sans 3', system-ui, sans-serif;
+           --vac-bg:#DCEBE8; --vac-ink:#1E2A2B; --radius:999px; }
+  .dir-c { --bg:#F8F3EA; --card:#FFFDF9; --ink:#262A2E; --brand:#6B3A70; --soft:#EFE3EF; --line:#E9DCC8; --muted:#6E6458;
+           --head:'Bitter', Georgia, serif; --head-w:700; --body:'Atkinson Hyperlegible Next', system-ui, sans-serif;
+           --vac-bg:#1F6461; --vac-ink:#FFFFFF; --radius:12px; --hill2:#1F6461; }
+  .dir-c .lockup.dark { --hill2:#BFE0DA; }
+  .dir-c .icon { --hill2:#BFE0DA; }
+
+  @media (min-width: 900px) {
+    .dir-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; }
+    .pv-col { position: sticky; top: 80px; }
+    .dir .idea { margin-bottom: 8px; }
+  }
+
+  footer { padding: 28px 0 40px; color: var(--page-muted); font-size: 15px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="domek" viewBox="0 0 64 64" fill="none">
+    <path d="M8 30 32 9l24 21v25a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V30Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M32 28v20M22 38h20" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="kopce" viewBox="0 0 64 64" fill="none">
+    <path d="M44 8v14M37 15h14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <path d="M4 44c12-12 22-12 32-4s18 2 24-6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <path d="M4 56c14-9 26-8 36-4s16 0 20-4" style="stroke: var(--hill2)" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="menu" viewBox="0 0 24 24" fill="none">
+    <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="wrap intro">
+  <h1>Ordinace Jamné – návrhy vzhledu, 1. kolo</h1>
+  <p><b>Starší kolo.</b> Aktuální návrhy jsou <a href="../">tady</a>.</p>
+  <p>Tři směry ke srovnání. Jsou to skici, ne hotové logo. Směry jde kombinovat, třeba písmo z jednoho a symbol z druhého.</p>
+  <p>Hodiny a dovolená v náhledech webu jsou smyšlené, jen pro představu.</p>
+  <section class="decide" aria-labelledby="decide-h">
+    <h2 id="decide-h">Co potřebujeme rozhodnout</h2>
+    <ol>
+      <li>Který směr, nebo jaká kombinace?</li>
+      <li>Fialová, nebo tmavá tyrkysová?</li>
+    </ol>
+  </section>
+</header>
+
+<nav class="tabs" aria-label="Směry">
+  <div class="wrap">
+    <a href="#a">A · Krém a švestka</a>
+    <a href="#b">B · Tmavý tyrkys</a>
+    <a href="#c">C · Vysočina</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- Směr A -->
+<section id="a" class="dir dir-a">
+  <div class="wrap">
+    <p class="label">Směr A</p>
+    <h2 class="title">Krém a švestka</h2>
+    <p class="idea">Klidná, klasická ordinace. Jen písmo, bez symbolu. Patkový nadpis působí důvěryhodně, švestková fialová je teplá.</p>
+
+    <div class="dir-grid"><div class="info">
+    <h3>Logo</h3>
+    <div class="lockups">
+      <div class="lockup light"><div><span class="name">Ordinace Jamné</span><span class="who">MUDr. Martina Lenertová</span><span class="role">Praktická lékařka pro dospělé</span></div></div>
+      <div class="lockup dark"><div><span class="name">Ordinace Jamné</span><span class="who">MUDr. Martina Lenertová</span><span class="role">Praktická lékařka pro dospělé</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="icon big" aria-hidden="true">J</div>
+      <div class="icon small" aria-hidden="true">J</div>
+      <span class="note">Ikona do záložky prohlížeče, na razítko a do profilu na Google Maps</span>
+    </div>
+
+    <h3>Barvy</h3>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#F7F1E8"></div><b>Krémová</b><span>podklad</span></div>
+      <div class="sw"><div class="chip" style="background:#E3D5C1"></div><b>Béžová</b><span>plochy, linky</span></div>
+      <div class="sw"><div class="chip" style="background:#5E2D63"></div><b>Švestková</b><span>hlavní barva</span></div>
+      <div class="sw"><div class="chip" style="background:#EADDEB"></div><b>Levandulová</b><span>doplňková</span></div>
+      <div class="sw"><div class="chip" style="background:#2B2330"></div><b>Inkoust</b><span>text</span></div>
+    </div>
+
+    <h3>Písmo</h3>
+    <p class="type-head">Source Serif 4 – nadpisy</p>
+    <p class="type-body">Atkinson Hyperlegible Next – text. Navržené pro slabozraké: písmena l, I a číslice 1 se nepletou. Příliš žluťoučký kůň úpěl ďábelské ódy.</p>
+
+    </div><div class="pv-col">
+    <h3>Jak by vypadal web na mobilu</h3>
+    <div class="preview">
+      <div class="pv-head"><span class="pv-brand">Ordinace Jamné</span><svg width="26" height="26" aria-hidden="true"><use href="#menu"/></svg></div>
+      <div class="pv-vac"><b>Dovolená 22.–31. 12.</b>Zastupuje [MUDr. jméno], [obec], tel. [číslo]</div>
+      <div class="pv-body">
+        <p>MUDr. Martina Lenertová<br>praktická lékařka pro dospělé</p>
+        <h4>Ordinační hodiny</h4>
+        <div class="hours"><div><span>Pondělí</span><b>7:00–12:00</b></div><div><span>Úterý</span><b>12:00–18:00</b></div><div><span>Středa</span><b>7:00–12:00</b></div></div>
+        <a class="btn primary" href="#a">Objednat se online</a>
+        <a class="btn secondary" href="#a">Zavolat do ordinace</a>
+      </div>
+    </div>
+    <p class="pv-note">Ukázková data</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- Směr B -->
+<section id="b" class="dir dir-b">
+  <div class="wrap">
+    <p class="label">Směr B</p>
+    <h2 class="title">Krém a tmavý tyrkys</h2>
+    <p class="idea">Přátelská ordinace „na vsi“. Jednoduchý symbol: domek s křížkem. Tyrkys je záměrně tmavý, petrolejový.</p>
+
+    <div class="dir-grid"><div class="info">
+    <h3>Logo</h3>
+    <div class="lockups">
+      <div class="lockup light"><svg class="sym" style="color:#0E5A5C" role="img" aria-label="Symbol: domek s křížkem"><use href="#domek"/></svg><div><span class="name">Ordinace Jamné</span><span class="who">MUDr. Martina Lenertová</span></div></div>
+      <div class="lockup dark"><svg class="sym" style="color:#F5F0E6" aria-hidden="true"><use href="#domek"/></svg><div><span class="name">Ordinace Jamné</span><span class="who">MUDr. Martina Lenertová</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="icon big"><svg aria-hidden="true"><use href="#domek"/></svg></div>
+      <div class="icon small"><svg aria-hidden="true"><use href="#domek"/></svg></div>
+      <span class="note">Symbol funguje i bez textu: záložka prohlížeče, razítko, cedule u silnice</span>
+    </div>
+
+    <h3>Barvy</h3>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#F5F0E6"></div><b>Krémová</b><span>podklad</span></div>
+      <div class="sw"><div class="chip" style="background:#E6DAC6"></div><b>Pískově béžová</b><span>plochy</span></div>
+      <div class="sw"><div class="chip" style="background:#0E5A5C"></div><b>Petrolej</b><span>hlavní barva</span></div>
+      <div class="sw"><div class="chip" style="background:#DCEBE8"></div><b>Mátová</b><span>doplňková</span></div>
+      <div class="sw"><div class="chip" style="background:#1E2A2B"></div><b>Grafit</b><span>text</span></div>
+    </div>
+
+    <h3>Písmo</h3>
+    <p class="type-head">Lexend – nadpisy</p>
+    <p class="type-body">Source Sans 3 – text. Moderní, ale ne hravé, dobře čitelné i ve větší velikosti. Příliš žluťoučký kůň úpěl ďábelské ódy.</p>
+
+    </div><div class="pv-col">
+    <h3>Jak by vypadal web na mobilu</h3>
+    <div class="preview">
+      <div class="pv-head"><span class="pv-brand"><svg aria-hidden="true"><use href="#domek"/></svg>Ordinace Jamné</span><svg width="26" height="26" aria-hidden="true"><use href="#menu"/></svg></div>
+      <div class="pv-vac"><b>Dovolená 22.–31. 12.</b>Zastupuje [MUDr. jméno], [obec], tel. [číslo]</div>
+      <div class="pv-body">
+        <p>MUDr. Martina Lenertová<br>praktická lékařka pro dospělé</p>
+        <h4>Ordinační hodiny</h4>
+        <div class="hours"><div><span>Pondělí</span><b>7:00–12:00</b></div><div><span>Úterý</span><b>12:00–18:00</b></div><div><span>Středa</span><b>7:00–12:00</b></div></div>
+        <a class="btn primary" href="#b">Objednat se online</a>
+        <a class="btn secondary" href="#b">Zavolat do ordinace</a>
+      </div>
+    </div>
+    <p class="pv-note">Ukázková data</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- Směr C -->
+<section id="c" class="dir dir-c">
+  <div class="wrap">
+    <p class="label">Směr C</p>
+    <h2 class="title">Vysočina</h2>
+    <p class="idea">Místní a osobní. Symbol jsou kopce Vysočiny s křížkem místo slunce. Kombinuje fialovou i tyrkysovou.</p>
+
+    <div class="dir-grid"><div class="info">
+    <h3>Logo</h3>
+    <div class="lockups">
+      <div class="lockup light"><svg class="sym" style="color:#6B3A70" role="img" aria-label="Symbol: kopce s křížkem"><use href="#kopce"/></svg><div><span class="name">Ordinace Jamné</span><span class="who">MUDr. Martina Lenertová</span></div></div>
+      <div class="lockup dark"><svg class="sym" style="color:#F8F3EA" aria-hidden="true"><use href="#kopce"/></svg><div><span class="name">Ordinace Jamné</span><span class="who">MUDr. Martina Lenertová</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="icon big"><svg aria-hidden="true"><use href="#kopce"/></svg></div>
+      <div class="icon small"><svg aria-hidden="true"><use href="#kopce"/></svg></div>
+      <span class="note">Kulaté razítko a ikona do záložky prohlížeče</span>
+    </div>
+
+    <h3>Barvy</h3>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#F8F3EA"></div><b>Krémová</b><span>podklad</span></div>
+      <div class="sw"><div class="chip" style="background:#E9DCC8"></div><b>Béžová</b><span>plochy</span></div>
+      <div class="sw"><div class="chip" style="background:#6B3A70"></div><b>Vřesová</b><span>hlavní barva</span></div>
+      <div class="sw"><div class="chip" style="background:#1F6461"></div><b>Smrková</b><span>doplňková</span></div>
+      <div class="sw"><div class="chip" style="background:#262A2E"></div><b>Břidlice</b><span>text</span></div>
+    </div>
+
+    <h3>Písmo</h3>
+    <p class="type-head">Bitter – nadpisy</p>
+    <p class="type-body">Atkinson Hyperlegible Next – text. Bitter je robustní a čitelný i na ceduli nebo vytištěném letáku. Příliš žluťoučký kůň úpěl ďábelské ódy.</p>
+
+    </div><div class="pv-col">
+    <h3>Jak by vypadal web na mobilu</h3>
+    <div class="preview">
+      <div class="pv-head"><span class="pv-brand"><svg aria-hidden="true"><use href="#kopce"/></svg>Ordinace Jamné</span><svg width="26" height="26" aria-hidden="true"><use href="#menu"/></svg></div>
+      <div class="pv-vac"><b>Dovolená 22.–31. 12.</b>Zastupuje [MUDr. jméno], [obec], tel. [číslo]</div>
+      <div class="pv-body">
+        <p>MUDr. Martina Lenertová<br>praktická lékařka pro dospělé</p>
+        <h4>Ordinační hodiny</h4>
+        <div class="hours"><div><span>Pondělí</span><b>7:00–12:00</b></div><div><span>Úterý</span><b>12:00–18:00</b></div><div><span>Středa</span><b>7:00–12:00</b></div></div>
+        <a class="btn primary" href="#c">Objednat se online</a>
+        <a class="btn secondary" href="#c">Zavolat do ordinace</a>
+      </div>
+    </div>
+    <p class="pv-note">Ukázková data</p>
+    </div></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">Verze ze 4. 12. 2026</footer>
+
+</body>
+</html>

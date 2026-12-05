@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ordinace Jamné – písmo, 7. kolo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bitter:wght@700&family=Figtree:wght@400;700&family=Lexend:wght@400;600&family=Nunito:wght@800&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F5F0E6; --card: #FFFDF8; --ink: #1E2A2B; --brand: #0E5A5C; --soft: #DCEBE8;
+    --sand: #E6DAC6; --muted: #5F665F; --acc: #4A8A86;
+    --h: 'Lexend', system-ui, sans-serif; --hw: 600; --b: 'Source Sans 3', system-ui, sans-serif;
+  }
+  .f-lexend { --h: 'Lexend', system-ui, sans-serif; --hw: 600; --b: 'Source Sans 3', system-ui, sans-serif; }
+  .f-nunito { --h: 'Nunito', system-ui, sans-serif; --hw: 800; --b: 'Atkinson Hyperlegible Next', system-ui, sans-serif; }
+  .f-figtree { --h: 'Figtree', system-ui, sans-serif; --hw: 700; --b: 'Figtree', system-ui, sans-serif; }
+  .f-bitter { --h: 'Bitter', Georgia, serif; --hw: 700; --b: 'Atkinson Hyperlegible Next', system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.55 'Source Sans 3', system-ui, sans-serif; }
+  a { color: var(--brand); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  header.wrap { padding-top: 32px; padding-bottom: 8px; }
+  h1 { font-family: 'Lexend', system-ui, sans-serif; font-weight: 600; font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 0 12px; color: var(--brand); }
+  header p { margin: 0 0 12px; max-width: 680px; }
+  h2.group { font-family: 'Lexend', system-ui, sans-serif; font-weight: 600; font-size: 24px; color: var(--brand); margin: 36px 0 14px; }
+
+  .decided { background: var(--card); border: 1px solid var(--sand); border-radius: 18px; padding: 22px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: center; }
+  .decided .big { display: flex; gap: 18px; align-items: center; }
+  .decided .big svg { width: 96px; height: 96px; color: var(--brand); flex-shrink: 0; }
+  .decided dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 17px; }
+  .decided dt { color: var(--muted); }
+  .decided dd { margin: 0; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(0,0,0,.08); }
+
+  .fonts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+  .f-card { background: var(--card); border: 1px solid var(--sand); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; font-family: var(--b); }
+  .f-title { font-family: var(--h); font-weight: var(--hw); font-size: 24px; margin: 0; color: var(--brand); }
+  .f-desc { margin: 0; color: var(--muted); font-size: 16px; }
+  .lk { border-radius: 12px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
+  .lk.light { background: var(--bg); }
+  .lk.dark { background: var(--brand); color: var(--bg); --acc: #A8D3CD; }
+  .lk svg { width: 46px; height: 46px; flex-shrink: 0; }
+  .lk.light svg { color: var(--brand); }
+  .lk .n { font-family: var(--h); font-weight: var(--hw); font-size: 24px; line-height: 1.1; display: block; }
+  .lk.light .n { color: var(--brand); }
+  .lk .w { display: block; font-size: 16px; margin-top: 2px; }
+  .spec { border-top: 1px solid var(--sand); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .spec-h1 { font-family: var(--h); font-weight: var(--hw); font-size: 28px; line-height: 1.2; margin: 0; }
+  .spec-p { margin: 0; font-size: 19px; line-height: 1.55; }
+  .hours div { display: flex; justify-content: space-between; padding: 8px 12px; margin-bottom: 6px; background: var(--bg); border-radius: 10px; font-size: 19px; }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 19px; padding: 14px; border-radius: 999px; background: var(--brand); color: #FFFFFF; }
+  .spec-small { margin: 0; font-size: 15px; color: var(--muted); }
+  .risk { margin: 0; border-top: 1px solid var(--sand); padding-top: 12px; color: var(--muted); font-size: 16px; }
+  footer { padding: 40px 0; color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64" fill="currentColor"><rect x="25" y="4" width="14" height="24" rx="7"/><rect x="25" y="36" width="14" height="24" rx="7"/><rect x="4" y="25" width="24" height="14" rx="7"/><path d="M35 33c5-9 14-12 26-9-4 12-14 15-26 9Z" style="fill: var(--acc)"/></symbol>
+</svg>
+
+<header class="wrap">
+  <h1>Ordinace Jamné – písmo, 7. kolo</h1>
+  <p>Symbol a barvy jsou rozhodnuté. Teď vybíráme písmo. Každá možnost je ukázaná na logu i na kousku webu: nadpis, text, hodiny a tlačítko.</p>
+</header>
+
+<main class="wrap">
+<h2 class="group">Rozhodnuto</h2>
+<div class="decided">
+  <div class="big"><svg role="img" aria-label="Symbol: měkký plus s novým lístkem"><use href="#logo"/></svg><p style="margin:0">Měkký plus s novým lístkem. Nová ordinace, nový začátek a zdraví, které roste.</p></div>
+  <dl>
+    <dt>Jméno</dt><dd>Ordinace Jamné, pod ním MUDr. Martina Lenertová</dd>
+    <dt>Firma</dt><dd>Marlene Med, s.r.o.</dd>
+    <dt>Barvy</dt><dd><div class="chips"><span class="chip" style="background:#F5F0E6" title="Krémová"></span><span class="chip" style="background:#E6DAC6" title="Pískově béžová"></span><span class="chip" style="background:#0E5A5C" title="Petrolej"></span><span class="chip" style="background:#4A8A86" title="Světlejší tyrkys"></span><span class="chip" style="background:#DCEBE8" title="Mátová"></span><span class="chip" style="background:#1E2A2B" title="Grafit"></span></div></dd>
+  </dl>
+</div>
+
+<h2 class="group">Písmo: čtyři možnosti</h2>
+<div class="fonts">
+  <article class="f-card f-lexend">
+    <h2 class="f-title">Lexend + Source Sans 3</h2>
+    <p class="f-desc">Geometrické a přátelské, navržené pro snadné čtení. Ze směru B.</p>
+    <div class="lk light"><svg aria-hidden="true"><use href="#logo"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+    <div class="lk dark"><svg aria-hidden="true"><use href="#logo"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+    <div class="lk light"><svg aria-hidden="true"><use href="#logo"/></svg><div><span class="n">Marlene Med</span><span class="w">s.r.o.</span></div></div>
+    <div class="spec">
+      <p class="spec-h1">Ordinační hodiny</p>
+      <p class="spec-p">K vyšetření se prosím objednejte online nebo telefonicky. Akutní případy ošetříme v ordinačních hodinách.</p>
+      <div class="hours"><div><span>Pondělí</span><b>7:00–12:00</b></div><div><span>Úterý</span><b>12:00–18:00</b></div></div>
+      <a class="btn" href="#lexend">Objednat se online</a>
+      <p class="spec-small">Příliš žluťoučký kůň úpěl ďábelské ódy. 0123456789 Il1 O0</p>
+    </div>
+    <p class="risk">Moderní, čisté. Riziko: trochu „technologické“, méně osobní.</p>
+  </article>
+  <article class="f-card f-nunito">
+    <h2 class="f-title">Nunito + Atkinson Hyperlegible Next</h2>
+    <p class="f-desc">Zaoblené konce písmen ladí se zaoblenými dílky symbolu. Text v písmu pro slabozraké.</p>
+    <div class="lk light"><svg aria-hidden="true"><use href="#logo"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+    <div class="lk dark"><svg aria-hidden="true"><use href="#logo"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+    <div class="lk light"><svg aria-hidden="true"><use href="#logo"/></svg><div><span class="n">Marlene Med</span><span class="w">s.r.o.</span></div></div>
+    <div class="spec">
+      <p class="spec-h1">Ordinační hodiny</p>
+      <p class="spec-p">K vyšetření se prosím objednejte online nebo telefonicky. Akutní případy ošetříme v ordinačních hodinách.</p>
+      <div class="hours"><div><span>Pondělí</span><b>7:00–12:00</b></div><div><span>Úterý</span><b>12:00–18:00</b></div></div>
+      <a class="btn" href="#nunito">Objednat se online</a>
+      <p class="spec-small">Příliš žluťoučký kůň úpěl ďábelské ódy. 0123456789 Il1 O0</p>
+    </div>
+    <p class="risk">Nejvlídnější a nejvíc ladí se symbolem. Riziko: zaoblené písmo může působit dětsky, pokud se přežene tloušťka.</p>
+  </article>
+  <article class="f-card f-figtree">
+    <h2 class="f-title">Figtree</h2>
+    <p class="f-desc">Jedna rodina na všechno. Jednoduché, přátelské, dobře čitelné čísla.</p>
+    <div class="lk light"><svg aria-hidden="true"><use href="#logo"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+    <div class="lk dark"><svg aria-hidden="true"><use href="#logo"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+    <div class="lk light"><svg aria-hidden="true"><use href="#logo"/></svg><div><span class="n">Marlene Med</span><span class="w">s.r.o.</span></div></div>
+    <div class="spec">
+      <p class="spec-h1">Ordinační hodiny</p>
+      <p class="spec-p">K vyšetření se prosím objednejte online nebo telefonicky. Akutní případy ošetříme v ordinačních hodinách.</p>
+      <div class="hours"><div><span>Pondělí</span><b>7:00–12:00</b></div><div><span>Úterý</span><b>12:00–18:00</b></div></div>
+      <a class="btn" href="#figtree">Objednat se online</a>
+      <p class="spec-small">Příliš žluťoučký kůň úpěl ďábelské ódy. 0123456789 Il1 O0</p>
+    </div>
+    <p class="risk">Nejjednodušší na údržbu. Riziko: neutrální, nijak se neodliší.</p>
+  </article>
+  <article class="f-card f-bitter">
+    <h2 class="f-title">Bitter + Atkinson Hyperlegible Next</h2>
+    <p class="f-desc">Pevné písmo s patkami pro nadpisy. Ze směru C.</p>
+    <div class="lk light"><svg aria-hidden="true"><use href="#logo"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+    <div class="lk dark"><svg aria-hidden="true"><use href="#logo"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+    <div class="lk light"><svg aria-hidden="true"><use href="#logo"/></svg><div><span class="n">Marlene Med</span><span class="w">s.r.o.</span></div></div>
+    <div class="spec">
+      <p class="spec-h1">Ordinační hodiny</p>
+      <p class="spec-p">K vyšetření se prosím objednejte online nebo telefonicky. Akutní případy ošetříme v ordinačních hodinách.</p>
+      <div class="hours"><div><span>Pondělí</span><b>7:00–12:00</b></div><div><span>Úterý</span><b>12:00–18:00</b></div></div>
+      <a class="btn" href="#bitter">Objednat se online</a>
+      <p class="spec-small">Příliš žluťoučký kůň úpěl ďábelské ódy. 0123456789 Il1 O0</p>
+    </div>
+    <p class="risk">Působí důvěryhodně a „usazeně“. Riziko: s měkkým symbolem ladí méně než bezpatková písma.</p>
+  </article>
+</div>
+</main>
+
+<footer class="wrap">Verze z 5. 12. 2026 · <a href="../kolo-6/">6. kolo</a> · <a href="../kolo-5/">5. kolo</a> · <a href="../kolo-4/">4. kolo</a> · <a href="../kolo-3/">3. kolo</a> · <a href="../">2. kolo</a> · <a href="../kolo-1/">1. kolo</a></footer>
+
+</body>
+</html>

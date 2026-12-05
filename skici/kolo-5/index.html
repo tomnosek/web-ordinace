@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ordinace Jamné – měkký plus, 5. kolo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F5F0E6; --card: #FFFDF8; --ink: #1E2A2B; --brand: #0E5A5C; --soft: #DCEBE8;
+    --sand: #E6DAC6; --muted: #5F665F; --acc: #4A8A86; --accFill: #4A8A86;
+    --head: 'Lexend', system-ui, sans-serif; --body: 'Source Sans 3', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.55 var(--body); }
+  a { color: var(--brand); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  header.wrap { padding-top: 32px; padding-bottom: 8px; }
+  h1 { font-family: var(--head); font-weight: 600; font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 0 12px; color: var(--brand); }
+  header p { margin: 0 0 12px; max-width: 680px; }
+
+  .symbols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; padding: 24px 0 8px; }
+  .sym-card { background: var(--card); border: 1px solid var(--sand); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  .sym-top { display: flex; gap: 18px; align-items: center; }
+  .sym-big { width: 96px; height: 96px; flex-shrink: 0; color: var(--brand); }
+  .sym-card h2 { font-family: var(--head); font-weight: 600; font-size: 22px; margin: 0 0 4px; }
+  .sym-card p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.45; }
+  .sym-card p + p { margin-top: 6px; }
+  .lk { border-radius: 12px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
+  .lk.light { background: var(--bg); }
+  .lk.dark { background: var(--brand); color: var(--bg); }
+  .lk svg { width: 44px; height: 44px; flex-shrink: 0; }
+  .lk.light svg { color: var(--brand); }
+  .lk .n { font-family: var(--head); font-weight: 600; font-size: 21px; line-height: 1.1; display: block; }
+  .lk.light .n { color: var(--brand); }
+  .lk .w { display: block; font-size: 15px; margin-top: 2px; }
+  .lockups { display: grid; gap: 10px; }
+  .icons { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .ic { background: var(--brand); color: var(--bg); display: flex; align-items: center; justify-content: center; }
+  .ic svg { width: 66%; height: 66%; }
+  .ic.l { width: 64px; height: 64px; border-radius: 16px; }
+  .ic.s { width: 36px; height: 36px; border-radius: 9px; }
+  .stamp { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--brand); color: var(--brand); display: flex; align-items: center; justify-content: center; }
+  .stamp svg { width: 58%; height: 58%; }
+  .tab { display: inline-flex; align-items: center; gap: 8px; background: #E9E4DA; border-radius: 10px 10px 0 0; padding: 8px 12px; font: 13px system-ui, sans-serif; color: #333; }
+  .tab .fav { width: 16px; height: 16px; border-radius: 4px; background: var(--brand); color: var(--bg); display: flex; align-items: center; justify-content: center; }
+  .tab .fav svg { width: 13px; height: 13px; }
+  .risk { border-top: 1px solid var(--sand); padding-top: 12px; }
+  .lk.dark, .ic, .tab .fav { --acc: #A8D3CD; --accFill: #A8D3CD; }
+  .mono { width: 64px; height: 64px; border-radius: 16px; background: #FFFFFF; border: 1px solid var(--sand); color: #1E2A2B; --acc: #1E2A2B; --accFill: none; display: flex; align-items: center; justify-content: center; }
+  .mono svg { width: 66%; height: 66%; }
+  .story { background: var(--soft); border-radius: 12px; padding: 12px 14px; color: var(--ink) !important; }
+  h2.group { font-family: var(--head); font-weight: 600; font-size: 24px; color: var(--brand); margin: 40px 0 0; }
+  .group-intro { margin: 6px 0 0; max-width: 680px; }
+
+  footer { padding: 40px 0; color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="v1" viewBox="0 0 64 64" fill="currentColor"><rect x="25" y="4" width="14" height="24" rx="7"/><rect x="25" y="36" width="14" height="24" rx="7"/><rect x="4" y="25" width="24" height="14" rx="7"/><rect x="36" y="25" width="24" height="14" rx="7"/></symbol>
+  <symbol id="v6" viewBox="0 0 64 64" fill="currentColor"><rect x="25" y="4" width="14" height="24" rx="7"/><rect x="25" y="36" width="14" height="24" rx="7"/><rect x="4" y="25" width="24" height="14" rx="7"/><rect x="36" y="25" width="24" height="14" rx="7" style="fill: var(--acc)"/></symbol>
+  <!-- A Tři a vy: čtvrtý dílek je pacient; jednobarevně zůstane jako obrys -->
+  <symbol id="va" viewBox="0 0 64 64" fill="currentColor"><rect x="25" y="4" width="14" height="24" rx="7"/><rect x="25" y="36" width="14" height="24" rx="7"/><rect x="4" y="25" width="24" height="14" rx="7"/><rect x="37.5" y="26.5" width="21" height="11" rx="5.5" style="fill: var(--accFill); stroke: var(--acc)" stroke-width="3"/></symbol>
+  <!-- B Pootevřeno: dílek odsunutý jako pootevřené dveře -->
+  <symbol id="vb" viewBox="0 0 64 64" fill="currentColor"><rect x="25" y="4" width="14" height="24" rx="7"/><rect x="25" y="36" width="14" height="24" rx="7"/><rect x="4" y="25" width="24" height="14" rx="7"/><rect x="41" y="25" width="21" height="14" rx="7" style="fill: var(--acc)"/></symbol>
+  <!-- C Nový lístek: dílek raší jako list -->
+  <symbol id="vc" viewBox="0 0 64 64" fill="currentColor"><rect x="25" y="4" width="14" height="24" rx="7"/><rect x="25" y="36" width="14" height="24" rx="7"/><rect x="4" y="25" width="24" height="14" rx="7"/><path d="M35 33c5-9 14-12 26-9-4 12-14 15-26 9Z" style="fill: var(--acc)"/></symbol>
+  <!-- D Lidský dílek: pootočený -->
+  <symbol id="vd" viewBox="0 0 64 64" fill="currentColor"><rect x="25" y="4" width="14" height="24" rx="7"/><rect x="25" y="36" width="14" height="24" rx="7"/><rect x="4" y="25" width="24" height="14" rx="7"/><rect x="36" y="25" width="24" height="14" rx="7" transform="rotate(-22 36 32)" style="fill: var(--acc)"/></symbol>
+</svg>
+
+<header class="wrap">
+  <h1>Ordinace Jamné – měkký plus, 5. kolo</h1>
+  <p>Zůstaly varianty 1 a 6. K šestce hledáme důvod, proč je jeden dílek jiný. Čtyři nápady, každý se svým příběhem. Odlišnost nestojí jen na barvě, takže drží i při jednobarevném tisku (bílá ikona u každé varianty).</p>
+</header>
+
+<main class="wrap">
+<h2 class="group">Ponechané</h2>
+<div class="symbols">
+  <article class="sym-card">
+    <div class="sym-top">
+      <svg class="sym-big" role="img" aria-label="Symbol 1 · Základ"><use href="#v1"/></svg>
+      <div><h2>1 · Základ</h2><p>Čtyři stejné dílky.</p></div>
+    </div>
+    <div class="lockups">
+      <div class="lk light"><svg aria-hidden="true"><use href="#v1"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk dark"><svg aria-hidden="true"><use href="#v1"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk light"><svg aria-hidden="true"><use href="#v1"/></svg><div><span class="n">Marlene Med</span><span class="w">s.r.o.</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="ic l"><svg aria-hidden="true"><use href="#v1"/></svg></div>
+      <div class="ic s"><svg aria-hidden="true"><use href="#v1"/></svg></div>
+      <div class="mono" title="Jednobarevně"><svg aria-hidden="true"><use href="#v1"/></svg></div>
+      <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#v1"/></svg></span>Ordinace Jamné</span>
+    </div>
+    <div class="risk"><p>Čisté a bezpečné, ale bez příběhu.</p></div>
+  </article>
+  <article class="sym-card">
+    <div class="sym-top">
+      <svg class="sym-big" role="img" aria-label="Symbol 6 · Dvoubarevný"><use href="#v6"/></svg>
+      <div><h2>6 · Dvoubarevný</h2><p>Jeden dílek ve světlejším tyrkysu.</p></div>
+    </div>
+    <div class="lockups">
+      <div class="lk light"><svg aria-hidden="true"><use href="#v6"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk dark"><svg aria-hidden="true"><use href="#v6"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk light"><svg aria-hidden="true"><use href="#v6"/></svg><div><span class="n">Marlene Med</span><span class="w">s.r.o.</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="ic l"><svg aria-hidden="true"><use href="#v6"/></svg></div>
+      <div class="ic s"><svg aria-hidden="true"><use href="#v6"/></svg></div>
+      <div class="mono" title="Jednobarevně"><svg aria-hidden="true"><use href="#v6"/></svg></div>
+      <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#v6"/></svg></span>Ordinace Jamné</span>
+    </div>
+    <div class="risk"><p>Živější, ale jiná barva zatím nemá důvod a při jednobarevném tisku zmizí.</p></div>
+  </article>
+</div>
+<h2 class="group">Nápady: proč je jeden dílek jiný</h2>
+<div class="symbols">
+  <article class="sym-card">
+    <div class="sym-top">
+      <svg class="sym-big" role="img" aria-label="Symbol A · Tři a vy"><use href="#va"/></svg>
+      <div><h2>A · Tři a vy</h2><p>Tři plné dílky a čtvrtý jiný. Při jednobarevném tisku zůstane jako obrys.</p></div>
+    </div>
+      <p class="story"><b>Příběh:</b> V ordinaci jsou tři: dvě lékařky a sestra. Čtvrtý dílek jste vy, pacient. Bez vás plus není celý.</p>
+    <div class="lockups">
+      <div class="lk light"><svg aria-hidden="true"><use href="#va"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk dark"><svg aria-hidden="true"><use href="#va"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk light"><svg aria-hidden="true"><use href="#va"/></svg><div><span class="n">Marlene Med</span><span class="w">s.r.o.</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="ic l"><svg aria-hidden="true"><use href="#va"/></svg></div>
+      <div class="ic s"><svg aria-hidden="true"><use href="#va"/></svg></div>
+      <div class="mono" title="Jednobarevně"><svg aria-hidden="true"><use href="#va"/></svg></div>
+      <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#va"/></svg></span>Ordinace Jamné</span>
+    </div>
+    <div class="risk"><p>Nejsilnější příběh, hodí se i na stránku „O nás“. Riziko: příběh je potřeba jednou vysvětlit, sám se neodhalí.</p></div>
+  </article>
+  <article class="sym-card">
+    <div class="sym-top">
+      <svg class="sym-big" role="img" aria-label="Symbol B · Pootevřeno"><use href="#vb"/></svg>
+      <div><h2>B · Pootevřeno</h2><p>Jeden dílek je odsunutý od ostatních.</p></div>
+    </div>
+      <p class="story"><b>Příběh:</b> Jako pootevřené dveře. Nová ordinace, která je tu pro lidi z okolí.</p>
+    <div class="lockups">
+      <div class="lk light"><svg aria-hidden="true"><use href="#vb"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk dark"><svg aria-hidden="true"><use href="#vb"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk light"><svg aria-hidden="true"><use href="#vb"/></svg><div><span class="n">Marlene Med</span><span class="w">s.r.o.</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="ic l"><svg aria-hidden="true"><use href="#vb"/></svg></div>
+      <div class="ic s"><svg aria-hidden="true"><use href="#vb"/></svg></div>
+      <div class="mono" title="Jednobarevně"><svg aria-hidden="true"><use href="#vb"/></svg></div>
+      <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#vb"/></svg></span>Ordinace Jamné</span>
+    </div>
+    <div class="risk"><p>Jednoduché a funguje i jednobarevně. Riziko: v malé velikosti se odsunutí ztratí, nebo to vypadá jako chyba.</p></div>
+  </article>
+  <article class="sym-card">
+    <div class="sym-top">
+      <svg class="sym-big" role="img" aria-label="Symbol C · Nový lístek"><use href="#vc"/></svg>
+      <div><h2>C · Nový lístek</h2><p>Jeden dílek raší jako lístek.</p></div>
+    </div>
+      <p class="story"><b>Příběh:</b> Nová ordinace, nový začátek a zdraví, které roste. Přírodu Vysočiny přináší nenásilně.</p>
+    <div class="lockups">
+      <div class="lk light"><svg aria-hidden="true"><use href="#vc"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk dark"><svg aria-hidden="true"><use href="#vc"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk light"><svg aria-hidden="true"><use href="#vc"/></svg><div><span class="n">Marlene Med</span><span class="w">s.r.o.</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="ic l"><svg aria-hidden="true"><use href="#vc"/></svg></div>
+      <div class="ic s"><svg aria-hidden="true"><use href="#vc"/></svg></div>
+      <div class="mono" title="Jednobarevně"><svg aria-hidden="true"><use href="#vc"/></svg></div>
+      <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#vc"/></svg></span>Ordinace Jamné</span>
+    </div>
+    <div class="risk"><p>Nejvíc „živé“. Riziko: list a zaoblené dílky jsou dva různé tvary, v malé velikosti se lístek slije.</p></div>
+  </article>
+  <article class="sym-card">
+    <div class="sym-top">
+      <svg class="sym-big" role="img" aria-label="Symbol D · Lidský dílek"><use href="#vd"/></svg>
+      <div><h2>D · Lidský dílek</h2><p>Jeden dílek je trochu pootočený.</p></div>
+    </div>
+      <p class="story"><b>Příběh:</b> Ne strojová nemocnice, ale ordinace s lidským přístupem. Malá nedokonalost je záměr.</p>
+    <div class="lockups">
+      <div class="lk light"><svg aria-hidden="true"><use href="#vd"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk dark"><svg aria-hidden="true"><use href="#vd"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk light"><svg aria-hidden="true"><use href="#vd"/></svg><div><span class="n">Marlene Med</span><span class="w">s.r.o.</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="ic l"><svg aria-hidden="true"><use href="#vd"/></svg></div>
+      <div class="ic s"><svg aria-hidden="true"><use href="#vd"/></svg></div>
+      <div class="mono" title="Jednobarevně"><svg aria-hidden="true"><use href="#vd"/></svg></div>
+      <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#vd"/></svg></span>Ordinace Jamné</span>
+    </div>
+    <div class="risk"><p>Hravé a zapamatovatelné. Riziko: může působit, jako by dílek padal nebo se rozbil.</p></div>
+  </article>
+</div>
+</main>
+
+<footer class="wrap">Verze z 5. 12. 2026 · <a href="../kolo-4/">4. kolo</a> · <a href="../kolo-3/">3. kolo</a> · <a href="../">2. kolo</a> · <a href="../kolo-1/">1. kolo</a></footer>
+
+</body>
+</html>

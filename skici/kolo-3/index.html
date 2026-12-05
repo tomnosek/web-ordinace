@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ordinace Jamné – symboly, 3. kolo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F5F0E6; --card: #FFFDF8; --ink: #1E2A2B; --brand: #0E5A5C; --soft: #DCEBE8;
+    --sand: #E6DAC6; --muted: #5F665F;
+    --head: 'Lexend', system-ui, sans-serif; --body: 'Source Sans 3', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.55 var(--body); }
+  a { color: var(--brand); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  header.wrap { padding-top: 32px; padding-bottom: 8px; }
+  h1 { font-family: var(--head); font-weight: 600; font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 0 12px; color: var(--brand); }
+  header p { margin: 0 0 12px; max-width: 680px; }
+
+  .symbols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; padding: 24px 0 8px; }
+  .sym-card { background: var(--card); border: 1px solid var(--sand); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  .sym-top { display: flex; gap: 18px; align-items: center; }
+  .sym-big { width: 96px; height: 96px; flex-shrink: 0; color: var(--brand); }
+  .sym-card h2 { font-family: var(--head); font-weight: 600; font-size: 22px; margin: 0 0 4px; }
+  .sym-card p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.45; }
+  .sym-card p + p { margin-top: 6px; }
+  .lk { border-radius: 12px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
+  .lk.light { background: var(--bg); }
+  .lk.dark { background: var(--brand); color: var(--bg); }
+  .lk svg { width: 44px; height: 44px; flex-shrink: 0; }
+  .lk.light svg { color: var(--brand); }
+  .lk .n { font-family: var(--head); font-weight: 600; font-size: 21px; line-height: 1.1; display: block; }
+  .lk.light .n { color: var(--brand); }
+  .lk .w { display: block; font-size: 15px; margin-top: 2px; }
+  .lockups { display: grid; gap: 10px; }
+  .icons { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .ic { background: var(--brand); color: var(--bg); display: flex; align-items: center; justify-content: center; }
+  .ic svg { width: 66%; height: 66%; }
+  .ic.l { width: 64px; height: 64px; border-radius: 16px; }
+  .ic.s { width: 36px; height: 36px; border-radius: 9px; }
+  .stamp { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--brand); color: var(--brand); display: flex; align-items: center; justify-content: center; }
+  .stamp svg { width: 58%; height: 58%; }
+  .tab { display: inline-flex; align-items: center; gap: 8px; background: #E9E4DA; border-radius: 10px 10px 0 0; padding: 8px 12px; font: 13px system-ui, sans-serif; color: #333; }
+  .tab .fav { width: 16px; height: 16px; border-radius: 4px; background: var(--brand); color: var(--bg); display: flex; align-items: center; justify-content: center; }
+  .tab .fav svg { width: 13px; height: 13px; }
+  .risk { border-top: 1px solid var(--sand); padding-top: 12px; }
+
+  footer { padding: 40px 0; color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- 1 M s plusem -->
+  <symbol id="m-plus" viewBox="0 0 64 64" fill="none">
+    <path d="M8 54V18l16 20 16-20v36" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 10v16M44 18h16" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <!-- 2 Dva lidé: malé m ze dvou ramen a dvě hlavy -->
+  <symbol id="lide" viewBox="0 0 64 64" fill="none">
+    <path d="M8 56V40a12 12 0 0 1 24 0v16M32 40a12 12 0 0 1 24 0v16" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="20" cy="15" r="7" fill="currentColor"/>
+    <circle cx="44" cy="15" r="7" fill="currentColor"/>
+  </symbol>
+  <!-- 3 Měkký plus ze čtyř lístků -->
+  <symbol id="listky" viewBox="0 0 64 64" fill="currentColor">
+    <rect x="25" y="4" width="14" height="24" rx="7"/>
+    <rect x="25" y="36" width="14" height="24" rx="7"/>
+    <rect x="4" y="25" width="24" height="14" rx="7"/>
+    <rect x="36" y="25" width="24" height="14" rx="7"/>
+  </symbol>
+  <!-- 4 List s plusem -->
+  <symbol id="list" viewBox="0 0 64 64" fill="none">
+    <path d="M14 50C10 26 26 10 54 10c0 28-16 44-40 40Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M14 50l-6 6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <path d="M33 21v18M24 30h18" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <!-- 5 Srdce s plusem -->
+  <symbol id="srdce" viewBox="0 0 64 64" fill="none">
+    <path d="M32 56C20 47 7 38 7 24a12.5 12.5 0 0 1 25 0 12.5 12.5 0 0 1 25 0c0 14-13 23-25 32Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M32 24v16M24 32h16" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="wrap">
+  <h1>Ordinace Jamné – symboly, 3. kolo</h1>
+  <p>Pět nových nápadů. Žádný nestojí na kotlině a žádný nemá kostelní křížek. Každý je složený ze dvou až tří jednoduchých tvarů, takže se dá nakreslit i od ruky.</p>
+  <p>Kde je v symbolu písmeno M, funguje pro název ordinace i pro název firmy. Barvy jsou ze směru B.</p>
+</header>
+
+<main class="wrap">
+<div class="symbols">
+
+  <article class="sym-card">
+    <div class="sym-top">
+      <svg class="sym-big" role="img" aria-label="Symbol 1: písmeno M s plusem"><use href="#m-plus"/></svg>
+      <div><h2>1 · M s plusem</h2><p>Velké M a vedle něj zaoblený plus jako značka zdravotnictví.</p></div>
+    </div>
+    <div class="lockups">
+      <div class="lk light"><svg aria-hidden="true"><use href="#m-plus"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk dark"><svg aria-hidden="true"><use href="#m-plus"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="ic l"><svg aria-hidden="true"><use href="#m-plus"/></svg></div>
+      <div class="ic s"><svg aria-hidden="true"><use href="#m-plus"/></svg></div>
+      <div class="stamp"><svg aria-hidden="true"><use href="#m-plus"/></svg></div>
+      <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#m-plus"/></svg></span>Ordinace Jamné</span>
+    </div>
+    <div class="risk"><p>Nejjednodušší a nejčitelnější. Riziko: působí spíš obecně, podobných log je hodně.</p></div>
+  </article>
+
+  <article class="sym-card">
+    <div class="sym-top">
+      <svg class="sym-big" role="img" aria-label="Symbol 2: dva lidé tvořící malé m"><use href="#lide"/></svg>
+      <div><h2>2 · Dva lidé</h2><p>Dvě postavy vedle sebe, jejich ramena tvoří malé m. Lékařka a pacient, nebo rodina.</p></div>
+    </div>
+    <div class="lockups">
+      <div class="lk light"><svg aria-hidden="true"><use href="#lide"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk dark"><svg aria-hidden="true"><use href="#lide"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="ic l"><svg aria-hidden="true"><use href="#lide"/></svg></div>
+      <div class="ic s"><svg aria-hidden="true"><use href="#lide"/></svg></div>
+      <div class="stamp"><svg aria-hidden="true"><use href="#lide"/></svg></div>
+      <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#lide"/></svg></span>Ordinace Jamné</span>
+    </div>
+    <div class="risk"><p>Osobní a vlídné, nese M i lidi. Riziko: bez plusu není hned jasné, že jde o zdravotnictví.</p></div>
+  </article>
+
+  <article class="sym-card">
+    <div class="sym-top">
+      <svg class="sym-big" role="img" aria-label="Symbol 3: plus ze čtyř zaoblených lístků"><use href="#listky"/></svg>
+      <div><h2>3 · Měkký plus</h2><p>Plus ze čtyř zaoblených dílků. Čte se jako zdravotnictví i jako kvítek, ne jako kříž.</p></div>
+    </div>
+    <div class="lockups">
+      <div class="lk light"><svg aria-hidden="true"><use href="#listky"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk dark"><svg aria-hidden="true"><use href="#listky"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="ic l"><svg aria-hidden="true"><use href="#listky"/></svg></div>
+      <div class="ic s"><svg aria-hidden="true"><use href="#listky"/></svg></div>
+      <div class="stamp"><svg aria-hidden="true"><use href="#listky"/></svg></div>
+      <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#listky"/></svg></span>Ordinace Jamné</span>
+    </div>
+    <div class="risk"><p>Nejlíp čitelný v malé velikosti a neváže se na žádné jméno. Riziko: nenese M ani nic místního.</p></div>
+  </article>
+
+  <article class="sym-card">
+    <div class="sym-top">
+      <svg class="sym-big" role="img" aria-label="Symbol 4: list s plusem"><use href="#list"/></svg>
+      <div><h2>4 · List s plusem</h2><p>Lístek se stopkou a v něm plus. Zdraví, příroda a lesy Vysočiny.</p></div>
+    </div>
+    <div class="lockups">
+      <div class="lk light"><svg aria-hidden="true"><use href="#list"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk dark"><svg aria-hidden="true"><use href="#list"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="ic l"><svg aria-hidden="true"><use href="#list"/></svg></div>
+      <div class="ic s"><svg aria-hidden="true"><use href="#list"/></svg></div>
+      <div class="stamp"><svg aria-hidden="true"><use href="#list"/></svg></div>
+      <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#list"/></svg></span>Ordinace Jamné</span>
+    </div>
+    <div class="risk"><p>Klidný a přírodní. Riziko: může připomínat lékárnu, bylinky nebo bio potraviny.</p></div>
+  </article>
+
+  <article class="sym-card">
+    <div class="sym-top">
+      <svg class="sym-big" role="img" aria-label="Symbol 5: srdce s plusem"><use href="#srdce"/></svg>
+      <div><h2>5 · Srdce s plusem</h2><p>Srdce jako péče, plus jako zdravotnictví.</p></div>
+    </div>
+    <div class="lockups">
+      <div class="lk light"><svg aria-hidden="true"><use href="#srdce"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+      <div class="lk dark"><svg aria-hidden="true"><use href="#srdce"/></svg><div><span class="n">Ordinace Jamné</span><span class="w">MUDr. Martina Lenertová</span></div></div>
+    </div>
+    <div class="icons">
+      <div class="ic l"><svg aria-hidden="true"><use href="#srdce"/></svg></div>
+      <div class="ic s"><svg aria-hidden="true"><use href="#srdce"/></svg></div>
+      <div class="stamp"><svg aria-hidden="true"><use href="#srdce"/></svg></div>
+      <span class="tab"><span class="fav"><svg aria-hidden="true"><use href="#srdce"/></svg></span>Ordinace Jamné</span>
+    </div>
+    <div class="risk"><p>Vlídné a srozumitelné. Riziko: hodně rozšířené, může působit jako kardiologie nebo jako kýč.</p></div>
+  </article>
+
+</div>
+</main>
+
+<footer class="wrap">Verze z 5. 12. 2026 · <a href="../">2. kolo</a> · <a href="../kolo-1/">1. kolo</a></footer>
+
+</body>
+</html>
